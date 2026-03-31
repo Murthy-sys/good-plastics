@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN TOKENS — Light Mode (default)
+============================================ */
+:root {
+  --color-bg: 250 250 248;
+  --color-bg-alt: 243 242 238;
+  --color-surface: 255 255 255;
+  --color-text: 26 26 26;
+  --color-text-secondary: 100 100 100;
+  --color-text-muted: 160 160 160;
+  --color-border: 230 228 224;
+  --color-accent: 40 100 72;
+  --color-accent-hover: 56 130 96;
+  --color-warm: 200 155 105;
+
+  /* Diced Hero Section */
+  --diced-hero-section-top-text: #4a6b5a;
+  --diced-hero-section-main-gradient-from: #286448;
+  --diced-hero-section-main-gradient-to: #388260;
+  --diced-hero-section-separator: #286448;
+  --diced-hero-section-sub-text: #646464;
+  --diced-hero-section-button-bg: #286448;
+  --diced-hero-section-button-fg: #ffffff;
+  --diced-hero-section-button-hover-bg: #388260;
+  --diced-hero-section-button-hover-fg: #ffffff;
+}
+
+/* ============================================
+   DESIGN TOKENS — Dark Mode
+============================================ */
+.dark {
+  --color-bg: 14 14 14;
+  --color-bg-alt: 22 22 22;
+  --color-surface: 28 28 28;
+  --color-text: 235 235 232;
+  --color-text-secondary: 148 148 148;
+  --color-text-muted: 85 85 85;
+  --color-border: 40 40 40;
+  --color-accent: 82 183 136;
+  --color-accent-hover: 110 200 156;
+  --color-warm: 220 175 130;
+
+  /* Diced Hero Section */
+  --diced-hero-section-top-text: #94b8a4;
+  --diced-hero-section-main-gradient-from: #52b788;
+  --diced-hero-section-main-gradient-to: #6ec89b;
+  --diced-hero-section-separator: #52b788;
+  --diced-hero-section-sub-text: #949492;
+  --diced-hero-section-button-bg: #52b788;
+  --diced-hero-section-button-fg: #0e0e0e;
+  --diced-hero-section-button-hover-bg: #6ec89b;
+  --diced-hero-section-button-hover-fg: #0e0e0e;
+}
+
+/* ============================================
+   BASE
+============================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-text));
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(var(--color-accent) / 0.15);
+  color: rgb(var(--color-text));
+}
+
+/* ============================================
+   SCROLLBAR
+============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-text-muted));
+}
+
+/* ============================================
+   SECTION SCROLL OFFSET (for fixed navbar)
+============================================ */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
